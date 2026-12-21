@@ -1,0 +1,13 @@
+{
+  "name": "headertrail",
+  "version": "0.1.0",
+  "description": "Paste e-mail headers, see the route, where trust ends, and what is proven about the sender. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check:python": "python3 scripts/compare_with_python.py"
+  }
+}
