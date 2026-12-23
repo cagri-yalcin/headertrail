@@ -141,7 +141,7 @@ test("the samples show what they promise", () => {
   const got = Object.fromEntries(Object.entries(SAMPLES).map(([k, v]) => [k, analyze(v)]));
   assert.deepEqual(Object.values(got).map((r) => r.verdict), ["suspicious", "no-checks", "proven"]);
   assert.deepEqual(Object.values(got).map((r) => r.trust.count), [2, 1, 2]);
-  assert.equal(got.spoofed.subject, "Hesabınız askıya alındı");
+  assert.equal(got.spoofed.subject, "Your account is suspended – act now");
 });
 
 test("samples use reserved names and addresses only", () => {
