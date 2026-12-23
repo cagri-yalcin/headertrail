@@ -5,7 +5,7 @@
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
 **Paste the headers of an e-mail and see the route it took, the point where trust
-ends, and what is actually proven about the sender.** English and Turkish.
+ends, and what is actually proven about the sender.**
 
 ### [Open HeaderTrail →](https://cagri-yalcin.github.io/headertrail/)
 

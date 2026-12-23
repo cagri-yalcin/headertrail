@@ -38,7 +38,7 @@ with sync_playwright() as p:
         page.on("console", lambda m: problems.append(m.text) if m.type in ("error", "warning") else None)
         page.on("request", lambda r: requests.append(r.url))
         page.goto(base, wait_until="networkidle")
-        assert page.locator("html").get_attribute("lang") == locale[:2]
+        assert page.locator("html").get_attribute("lang") == "en"
         assert page.locator(".verdict.suspicious").count() == 1
         assert page.locator(".boundary").count() == 1
         assert page.evaluate("document.fonts.check('16px Archivo')")
@@ -50,7 +50,6 @@ with sync_playwright() as p:
         for sample, verdict in [("forged", "no-checks"), ("newsletter", "proven"), ("spoofed", "suspicious")]:
             page.click(f"[data-sample={sample}]")
             assert page.locator(f".verdict.{verdict}").count() == 1, sample
-        page.click("#language")
         page.click("#clear")
         assert page.locator(".verdict.empty").count() == 1
         # A header is attacker-written: markup in it must stay text.

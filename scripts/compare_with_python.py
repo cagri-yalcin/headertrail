@@ -19,8 +19,8 @@ from email.utils import format_datetime, formataddr, getaddresses, parsedate_to_
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WORDS = "hesap güncelleme İstanbul Çağrı naïve Привет 日本語 invoice re: 50% a=b _x_ ?? şifre öğle € long-word-without-any-break".split()
-NAMES = ["Çağrı Yalçın", "Doe, Jane", 'The "Boss"', "Plain Name", "Ğ", "山田 太郎", "a.b (sales)", "O'Neil", "=weird=", "back\\slash"]
+WORDS = "account update İstanbul Iğdır naïve Привет 日本語 invoice re: 50% a=b _x_ ?? Łódź Ağrı € long-word-without-any-break".split()
+NAMES = ["Zoë Müller", "Doe, Jane", 'The "Boss"', "Plain Name", "Ğ", "山田 太郎", "a.b (sales)", "O'Neil", "=weird=", "back\\slash"]
 CHARSETS = ["utf-8", "iso-8859-9", "windows-1254", "utf-8"]
 
 READER = """

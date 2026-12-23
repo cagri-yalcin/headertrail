@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { analyze, authentication, isPrivateIp, orgDomain, trustedHops } from "../site/analyze.js";
 import { parseReceived } from "../site/parse.js";
 import { SAMPLES } from "../site/samples.js";
-import { LANGUAGES, MESSAGES, duration, fill } from "../site/text.js";
+import { MESSAGES, duration, fill } from "../site/text.js";
 
 const codes = (r) => r.findings.map((f) => f.code);
 const T = (m) => `Mon, 21 Dec 2026 10:${String(m).padStart(2, "0")}:00 +0000`;
@@ -151,19 +151,11 @@ test("samples use reserved names and addresses only", () => {
   }
 });
 
-test("every finding has words in every language, with the same blanks", async () => {
+test("every finding has words, and no words are left over", async () => {
   const source = await readFile(new URL("../site/analyze.js", import.meta.url), "utf8");
   const used = [...source.matchAll(/add\([^,]+, "([\w-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual([...used].sort(), Object.keys(MESSAGES.en.findings).sort());
-  const blanks = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-  for (const language of LANGUAGES.slice(1)) {
-    for (const group of ["findings", "verdicts", "ui"]) {
-      const [a, b] = [MESSAGES.en[group], MESSAGES[language][group]];
-      assert.deepEqual(Object.keys(b).sort(), Object.keys(a).sort());
-      for (const k of Object.keys(a)) assert.deepEqual([b[k]].flat().map(blanks), [a[k]].flat().map(blanks), k);
-    }
-  }
+  assert.deepEqual([...used].sort(), Object.keys(MESSAGES.findings).sort());
   assert.equal(fill("{a} {b}", { a: 1 }), "1 ");
-  assert.equal(duration(7_200_000, "en"), "2 hours");
-  assert.equal(duration(90_000, "tr"), "2 dakika");
+  assert.equal(duration(7_200_000), "2 hours");
+  assert.equal(duration(90_000), "2 minutes");
 });

@@ -10,17 +10,17 @@ Received: from vps-1182.hosting.example (vps-1182.hosting.example [203.0.113.45]
 Authentication-Results: filter.uni.example;
  spf=pass (sender IP is 203.0.113.45) smtp.mailfrom=bounce@hosting.example;
  dkim=none;
- dmarc=fail (p=none) header.from=ornekbank.example
-Received: from mail.ornekbank.example (mail.ornekbank.example [198.51.100.10])
+ dmarc=fail (p=none) header.from=examplebank.example
+Received: from mail.examplebank.example (mail.examplebank.example [198.51.100.10])
  by filter.uni.example with ESMTPS id 1; Mon, 21 Dec 2026 09:14:40 +0300
-Authentication-Results: mail.ornekbank.example; spf=pass
- smtp.mailfrom=ornekbank.example; dkim=pass header.d=ornekbank.example;
+Authentication-Results: mail.examplebank.example; spf=pass
+ smtp.mailfrom=examplebank.example; dkim=pass header.d=examplebank.example;
  dmarc=pass
 Return-Path: <bounce@hosting.example>
-From: "guvenlik@ornekbank.example" <notice@ornekbank.example>
-Reply-To: hesap-destek@ornekbank-destek.example
+From: "security@examplebank.example" <notice@examplebank.example>
+Reply-To: account-help@examplebank-help.example
 To: student@uni.example
-Subject: =?UTF-8?B?SGVzYWLEsW7EsXogYXNrxLF5YSBhbMSxbmTEsQ==?=
+Subject: =?UTF-8?B?WW91ciBhY2NvdW50IGlzIHN1c3BlbmRlZCDigJMgYWN0IG5vdw==?=
 Date: Mon, 21 Dec 2026 09:14:38 +0300
 Message-ID: <20261221061438.8812@vps-1182.hosting.example>
 `,

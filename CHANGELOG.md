@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The page is in English only; the Turkish texts and the language switch are gone.
+
 ## [0.1.0] - 2026-12-22
 
 First release.
